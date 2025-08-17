@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Port Test - MindSpace</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background-color: #d4edda; }
+        .error { background-color: #f8d7da; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>MindSpace Port Test</h1>
+    
+    <div class="test">
+        <h3>Test Backend on Port 4000</h3>
+        <button onclick="testPort()">Test Connection</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function testPort() {
+            try {
+                const response = await fetch('http://localhost:4000');
+                const data = await response.json();
+                document.getElementById('result').innerHTML = 
+                    `<div class="success"><strong>✅ Success!</strong> Backend is running on port 4000<br>Response: ${JSON.stringify(data)}</div>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = 
+                    `<div class="error"><strong>❌ Error:</strong> ${error.message}<br>Make sure the backend is running on port 4000</div>`;
+            }
+        }
+
+        // Auto-test on page load
+        window.onload = function() {
+            setTimeout(testPort, 1000);
+        };
+    </script>
+</body>
+</html> 

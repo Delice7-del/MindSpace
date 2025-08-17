@@ -1,0 +1,3 @@
+@echo off
+echo Opening MindSpace Frontend...
+start mindspace.html 
